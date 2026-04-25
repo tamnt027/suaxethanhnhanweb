@@ -164,11 +164,18 @@
         });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('.service-card, .why-card, .contact-item, .gallery-item').forEach(card => {
+    document.querySelectorAll('.service-card, .why-card, .contact-item').forEach(card => {
         card.style.opacity = '0';
         card.style.transform = 'translateY(30px)';
         card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         cardObserver.observe(card);
+    });
+
+    // Gallery items: opacity-only fade (transform breaks CSS column layout)
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.style.opacity = '0';
+        item.style.transition = 'opacity 0.5s ease';
+        cardObserver.observe(item);
     });
 
     // ---------- Gallery Lightbox ----------
