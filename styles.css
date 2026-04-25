@@ -38,13 +38,22 @@ html {
 }
 
 body {
-    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 15px;
     line-height: 1.6;
     color: var(--secondary);
     background: var(--white);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
 }
 
 img { max-width: 100%; display: block; }
@@ -94,15 +103,47 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     align-items: center;
     gap: 8px;
     color: var(--white);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 1.5px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
     z-index: 101;
 }
 
 .logo i {
     color: var(--primary);
     font-size: 24px;
+}
+
+.logo-fi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    height: 20px;
+    box-shadow: 0 2px 8px rgba(255, 107, 0, 0.4);
+}
+
+.hero-fi {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 0.55em;
+    font-weight: 900;
+    padding: 0.15em 0.4em;
+    border-radius: 8px;
+    letter-spacing: 0.05em;
+    vertical-align: middle;
+    margin-left: 0.15em;
+    transform: translateY(-0.15em);
+    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.5);
 }
 
 /* Mobile menu - hidden by default, slides in */
@@ -215,11 +256,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 .hero-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(40px, 12vw, 72px);
-    line-height: 1;
-    letter-spacing: 2px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: clamp(36px, 10vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
     margin-bottom: 16px;
+    text-transform: uppercase;
     animation: fadeInUp 0.8s ease 0.2s both;
 }
 
@@ -349,11 +392,13 @@ section { padding: 60px 0; }
 }
 
 .section-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(28px, 7vw, 42px);
-    line-height: 1.1;
-    letter-spacing: 1px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: clamp(26px, 6.5vw, 40px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     margin-bottom: 16px;
+    text-transform: uppercase;
 }
 
 .section-line {
@@ -410,10 +455,12 @@ section { padding: 60px 0; }
 }
 
 .stat-number {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: clamp(24px, 6vw, 36px);
+    font-weight: 900;
     color: var(--primary);
     line-height: 1;
+    letter-spacing: -0.02em;
 }
 
 .stat-label {
@@ -484,6 +531,7 @@ section { padding: 60px 0; }
 }
 
 .service-card {
+    position: relative;
     background: var(--white);
     padding: 28px 20px;
     border-radius: var(--radius);
@@ -497,6 +545,32 @@ section { padding: 60px 0; }
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
     border-color: var(--primary);
+}
+
+.service-card-featured {
+    background: linear-gradient(135deg, #FFF5EE 0%, #FFE4D0 100%);
+    border: 2px solid var(--primary);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+}
+
+.service-card-featured:hover, .service-card-featured:active {
+    box-shadow: 0 15px 40px rgba(255, 107, 0, 0.3);
+}
+
+.service-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.4);
+    white-space: nowrap;
 }
 
 .service-icon {
@@ -514,9 +588,10 @@ section { padding: 60px 0; }
 }
 
 .service-card h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 1px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     margin-bottom: 10px;
     color: var(--secondary);
 }
@@ -565,10 +640,12 @@ section { padding: 60px 0; }
     position: absolute;
     top: 12px;
     right: 16px;
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 50px;
+    font-weight: 900;
     color: rgba(255, 107, 0, 0.2);
     line-height: 1;
+    letter-spacing: -0.04em;
 }
 
 .why-icon {
@@ -607,11 +684,13 @@ section { padding: 60px 0; }
 }
 
 .cta-text h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(26px, 7vw, 38px);
-    letter-spacing: 1px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: clamp(24px, 6.5vw, 36px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
     margin-bottom: 8px;
-    line-height: 1.1;
+    line-height: 1.15;
+    text-transform: uppercase;
 }
 
 .cta-text p {
@@ -675,6 +754,15 @@ section { padding: 60px 0; }
     font-size: 18px;
 }
 
+.contact-icon-zalo {
+    background: linear-gradient(135deg, #0068FF, #004FCC);
+}
+
+.footer-social a.social-zalo:hover,
+.footer-social a.social-zalo:active {
+    background: #0068FF;
+}
+
 .contact-detail h3 {
     font-size: 15px;
     margin-bottom: 4px;
@@ -685,16 +773,49 @@ section { padding: 60px 0; }
     color: var(--gray);
     font-size: 14px;
     word-break: break-word;
+    line-height: 1.5;
+}
+
+.address-note {
+    font-size: 12px;
+    color: var(--primary);
+    font-style: italic;
 }
 
 .contact-detail a:hover { color: var(--primary); }
 
 .contact-map {
+    position: relative;
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow-lg);
     min-height: 280px;
     height: 280px;
+}
+
+.map-link {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: var(--shadow-orange);
+    transition: var(--transition);
+    z-index: 2;
+    white-space: nowrap;
+}
+
+.map-link:hover, .map-link:active {
+    background: var(--primary-dark);
+    transform: translateX(-50%) translateY(-2px);
 }
 
 /* ============================================
@@ -717,11 +838,12 @@ section { padding: 60px 0; }
     display: flex;
     align-items: center;
     gap: 8px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 24px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
     color: var(--white);
     margin-bottom: 14px;
-    letter-spacing: 1.5px;
+    letter-spacing: 0.5px;
 }
 
 .footer-logo i { color: var(--primary); }
@@ -814,6 +936,50 @@ section { padding: 60px 0; }
     font-size: 11px;
     line-height: 1.6;
 }
+
+.footer-copyright { margin-bottom: 8px; }
+
+.footer-credit {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: rgba(255, 107, 0, 0.08);
+    border: 1px solid rgba(255, 107, 0, 0.25);
+    border-radius: 50px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.footer-credit i.fa-code { color: var(--primary); }
+
+.credit-name {
+    color: var(--primary);
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.credit-name:hover { color: var(--primary-light); }
+
+.credit-divider {
+    color: rgba(255, 255, 255, 0.3);
+    margin: 0 2px;
+}
+
+.credit-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.credit-phone:hover { color: var(--primary); }
+.credit-phone i { font-size: 10px; }
 
 /* ============================================
    FLOATING BUTTONS (Mobile - prominent)
@@ -1113,7 +1279,7 @@ section { padding: 60px 0; }
 
     .hero { padding: 140px 40px 100px; }
 
-    .section-title { letter-spacing: 2px; }
+    .section-title { letter-spacing: -0.02em; }
 
     .hero-features { gap: 20px 40px; }
     .hero-feature { font-size: 15px; }
