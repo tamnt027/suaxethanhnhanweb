@@ -164,12 +164,101 @@
         });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('.service-card, .why-card, .contact-item').forEach(card => {
+    document.querySelectorAll('.service-card, .why-card, .contact-item, .gallery-item').forEach(card => {
         card.style.opacity = '0';
         card.style.transform = 'translateY(30px)';
         card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         cardObserver.observe(card);
     });
+
+    // ---------- Gallery Lightbox ----------
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+
+    if (galleryItems.length && lightbox) {
+        const images = Array.from(galleryItems).map(item => {
+            const img = item.querySelector('img');
+            return { src: img.src, alt: img.alt };
+        });
+        let currentIndex = 0;
+
+        const showImage = (index) => {
+            currentIndex = (index + images.length) % images.length;
+            const { src, alt } = images[currentIndex];
+            lightboxImg.src = src;
+            lightboxImg.alt = alt;
+            lightboxCounter.textContent = `${currentIndex + 1} / ${images.length}`;
+
+            // Preload neighbors
+            const next = new Image();
+            next.src = images[(currentIndex + 1) % images.length].src;
+            const prev = new Image();
+            prev.src = images[(currentIndex - 1 + images.length) % images.length].src;
+        };
+
+        const openLightbox = (index) => {
+            showImage(index);
+            lightbox.classList.add('active');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('lightbox-open');
+        };
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('lightbox-open');
+        };
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                openLightbox(parseInt(item.dataset.index, 10));
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showImage(currentIndex - 1);
+        });
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showImage(currentIndex + 1);
+        });
+
+        // Click backdrop to close
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            else if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+            else if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+        });
+
+        // Touch swipe support (mobile)
+        let touchStartX = 0;
+        let touchEndX = 0;
+        lightbox.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) showImage(currentIndex + 1);
+                else showImage(currentIndex - 1);
+            }
+        }, { passive: true });
+    }
 
     // ---------- Initial scroll check ----------
     onScroll();
